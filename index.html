@@ -40,6 +40,9 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
 @-webkit-keyframes bob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-12px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .tap{font-size:15px;color:#cfc8f5;margin-top:18px}
+.hero{position:relative;width:72%;max-width:320px;margin:0 auto 26px;border-radius:22%;-webkit-box-shadow:0 18px 50px rgba(139,92,246,.45);box-shadow:0 18px 50px rgba(139,92,246,.45)}
+.hero:before{content:"";display:block;padding-top:100%}
+.hero svg{position:absolute;top:0;left:0;width:100%;height:100%}
 .ticket{background:-webkit-linear-gradient(top,#fbf7ff,#efe7ff);background:linear-gradient(to bottom,#fbf7ff,#efe7ff);color:#2a1d52;border-radius:22px;padding:30px 24px;-webkit-box-shadow:0 14px 40px rgba(0,0,0,.4);box-shadow:0 14px 40px rgba(0,0,0,.4)}
 .ticket .k{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8b5cf6;font-weight:700;margin-bottom:10px}
 .ticket h2{font-size:26px;font-weight:700;line-height:1.3;margin-bottom:12px}
@@ -70,7 +73,21 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
 <div class="wrap">
 
   <div class="screen on" id="s1">
-    <div style="font-size:70px;margin-bottom:14px">✨</div>
+    <div class="hero"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un cadeau">
+      <defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2b1f63"/></linearGradient></defs>
+      <rect width="200" height="200" rx="44" fill="url(#ig)"/>
+      <polygon points="34.7,29.5 36.8,36.8 44.1,38.9 36.8,41.0 34.7,48.3 32.6,41.0 25.3,38.9 32.6,36.8" fill="#fff" opacity=".92"/><polygon points="166.7,37.2 168.3,42.8 173.9,44.4 168.3,46.0 166.7,51.6 165.1,46.0 159.5,44.4 165.1,42.8" fill="#fff" opacity=".92"/><polygon points="169.4,136.1 171.2,142.6 177.7,144.4 171.2,146.2 169.4,152.7 167.6,146.2 161.1,144.4 167.6,142.6" fill="#fff" opacity=".92"/><polygon points="30.0,150.0 31.2,154.4 35.6,155.6 31.2,156.8 30.0,161.2 28.8,156.8 24.4,155.6 28.8,154.4" fill="#fff" opacity=".92"/><polygon points="155.6,12.8 156.5,15.8 159.5,16.7 156.5,17.6 155.6,20.6 154.7,17.6 151.7,16.7 154.7,15.8" fill="#fff" opacity=".92"/>
+      <ellipse cx="80.6" cy="69.4" rx="26.4" ry="16.7" fill="#ff4fa0" transform="rotate(-28 80.6 69.4)"/>
+      <ellipse cx="80.6" cy="69.4" rx="13.3" ry="6.9" fill="#c92d78" transform="rotate(-28 80.6 69.4)"/>
+      <ellipse cx="119.4" cy="69.4" rx="26.4" ry="16.7" fill="#ff4fa0" transform="rotate(28 119.4 69.4)"/>
+      <ellipse cx="119.4" cy="69.4" rx="13.3" ry="6.9" fill="#c92d78" transform="rotate(28 119.4 69.4)"/>
+      <rect x="52.8" y="101.4" width="94.4" height="68" rx="6" fill="#fff3f8"/>
+      <rect x="44.4" y="80.6" width="111.2" height="25" rx="5.5" fill="#ffe1ee"/>
+      <rect x="52.8" y="105.6" width="94.4" height="3.8" fill="#ebcdde"/>
+      <rect x="92.5" y="80.6" width="15" height="88.8" fill="#ff4fa0"/>
+      <ellipse cx="100" cy="78.9" rx="10.5" ry="9.7" fill="#ff4fa0"/>
+      <circle cx="100" cy="78.9" r="5.4" fill="#e23a8c"/>
+    </svg></div>
     <h1>Un cadeau t'attend...</h1>
     <p class="lead">Mais il est bien gardé. Résous l'énigme pour le mériter.</p>
     <button class="btn" id="go1">Commencer</button>
