@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Un cadeau pour toi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="apple-touch-icon-precomposed" href="icone.png">
+<link rel="icon" type="image/png" href="icone.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cadeau">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}}
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0b0f2a;color:#f4f1ff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-text-size-adjust:100%}
+.stars{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.5;-webkit-animation:tw 3s infinite ease-in-out;animation:tw 3s infinite ease-in-out}
+@-webkit-keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+.wrap{position:relative;z-index:1;min-height:100%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:34px 24px 24px;text-align:center}
+.screen{max-width:520px;width:100%;opacity:0;-webkit-transition:opacity .9s ease;transition:opacity .9s ease;display:none}
+.screen.on{display:block;opacity:1}
+h1{font-size:30px;font-weight:600;line-height:1.25;margin-bottom:18px;letter-spacing:.3px}
+p.lead{font-size:18px;line-height:1.55;color:#cfc8f5;margin-bottom:28px}
+.btn{display:inline-block;background:#8b5cf6;color:#fff;border:0;border-radius:40px;font-size:18px;font-weight:600;padding:15px 34px;cursor:pointer;-webkit-appearance:none;-webkit-transition:-webkit-transform .2s ease;transition:transform .2s ease}
+.btn:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.riddle{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 22px;margin-bottom:22px}
+.riddle p{font-size:19px;line-height:1.6;font-style:italic;color:#efeaff}
+input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff;font-size:20px;text-align:center;padding:14px;margin-bottom:16px;-webkit-appearance:none}
+.hint{min-height:22px;font-size:15px;color:#ffb4c6;margin-bottom:14px;opacity:0;-webkit-transition:opacity .4s;transition:opacity .4s}
+.hint.on{opacity:1}
+.giftbox{font-size:110px;line-height:1;cursor:pointer;-webkit-animation:bob 2.4s infinite ease-in-out;animation:bob 2.4s infinite ease-in-out;-webkit-transition:-webkit-transform .5s ease;transition:transform .5s ease}
+.giftbox:active{-webkit-transform:scale(1.1);transform:scale(1.1)}
+@-webkit-keyframes bob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-12px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tap{font-size:15px;color:#cfc8f5;margin-top:18px}
+.ticket{background:-webkit-linear-gradient(top,#fbf7ff,#efe7ff);background:linear-gradient(to bottom,#fbf7ff,#efe7ff);color:#2a1d52;border-radius:22px;padding:30px 24px;-webkit-box-shadow:0 14px 40px rgba(0,0,0,.4);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.ticket .k{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8b5cf6;font-weight:700;margin-bottom:10px}
+.ticket h2{font-size:26px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.ticket .sub{font-size:17px;line-height:1.5;color:#4a3d7a}
+.ticket .big{font-size:40px;margin:14px 0}
+.scenebox{position:relative;width:100%;max-width:420px;margin:0 auto 20px}
+.scenebox:before{content:"";display:block;padding-top:65%}
+.scenebox svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.beam{opacity:.5;-webkit-animation:beam 2.6s infinite ease-in-out;animation:beam 2.6s infinite ease-in-out}
+.b2{-webkit-animation-delay:.8s;animation-delay:.8s}
+.b3{-webkit-animation-delay:1.6s;animation-delay:1.6s}
+@-webkit-keyframes beam{0%,100%{opacity:.2}50%{opacity:.8}}
+@keyframes beam{0%,100%{opacity:.2}50%{opacity:.8}}
+.sp{-webkit-animation:tw 2.5s infinite ease-in-out;animation:tw 2.5s infinite ease-in-out}
+.neon{-webkit-animation:flick 4s infinite;animation:flick 4s infinite}
+@-webkit-keyframes flick{0%,17%,23%,60%,66%,100%{opacity:1}20%,63%{opacity:.35}}
+@keyframes flick{0%,17%,23%,60%,66%,100%{opacity:1}20%,63%{opacity:.35}}
+.photo{width:70%;max-width:280px;margin:0 auto 24px;border-radius:20px;overflow:hidden;-webkit-box-shadow:0 0 0 2px rgba(255,143,179,.7),0 0 34px rgba(167,139,250,.7);box-shadow:0 0 0 2px rgba(255,143,179,.7),0 0 34px rgba(167,139,250,.7)}
+.photo img{display:block;width:100%;height:auto;border-radius:20px}
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:2;opacity:0}
+.conf.go{opacity:1;-webkit-animation:fall 2.8s linear forwards;animation:fall 2.8s linear forwards}
+@-webkit-keyframes fall{to{-webkit-transform:translateY(110vh) rotate(540deg);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:1}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+
+  <div class="screen on" id="s1">
+    <div style="font-size:70px;margin-bottom:14px">✨</div>
+    <h1>Un cadeau t'attend...</h1>
+    <p class="lead">Mais il est bien gardé. Résous l'énigme pour le mériter.</p>
+    <button class="btn" id="go1">Commencer</button>
+  </div>
+
+  <div class="screen" id="s2">
+    <h1>La charade</h1>
+    <div class="riddle">
+      <p>Mon premier est un apéritif vintage, jaune et amer, qu'aimaient nos grands-parents.<br><br>Mon second est nulle… comme dans Le Flambeau.<br><br>Qui est mon tout&nbsp;?</p>
+    </div>
+    <input class="ans" id="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Ta réponse">
+    <div class="hint" id="hint">Pas tout à fait… Colle ton premier et ton second&nbsp;!</div>
+    <button class="btn" id="go2">Valider</button>
+  </div>
+
+  <div class="screen" id="s3">
+    <h1>Tu as trouvé&nbsp;!</h1>
+    <p class="lead">Touche le cadeau pour l'ouvrir.</p>
+    <div class="giftbox" id="box">🎁</div>
+    <div class="tap">(appuie dessus)</div>
+  </div>
+
+  <div class="screen" id="s4">
+    <div class="scenebox">
+    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un concert sous les étoiles dans un théâtre antique">
+      <defs>
+        <clipPath id="cl"><rect width="400" height="260" rx="22"/></clipPath>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1f63"/><stop offset="1" stop-color="#0b0f2a"/></linearGradient>
+        <linearGradient id="bv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a78bfa" stop-opacity=".9"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+        <linearGradient id="bp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8fb3" stop-opacity=".9"/><stop offset="1" stop-color="#ff8fb3" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd8a8" stop-opacity=".8"/><stop offset="1" stop-color="#ffd8a8" stop-opacity="0"/></radialGradient>
+        <filter id="nb" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <g clip-path="url(#cl)">
+        <rect width="400" height="260" fill="url(#sky)"/>
+        <g fill="#fff">
+          <circle class="sp" cx="30" cy="28" r="1.3"/><circle class="sp" cx="70" cy="60" r="1"/><circle class="sp" cx="118" cy="34" r="1.2"/><circle class="sp" cx="250" cy="26" r="1"/><circle class="sp" cx="282" cy="70" r="1.3"/><circle class="sp" cx="378" cy="88" r="1"/><circle class="sp" cx="20" cy="98" r="1"/><circle class="sp" cx="160" cy="74" r="1"/>
+        </g>
+        <circle cx="340" cy="42" r="14" fill="#f6efd9" opacity=".9"/>
+        <circle cx="347" cy="37" r="13" fill="#2a1f60"/>
+        <path d="M0 150 Q60 122 120 138 T240 132 T400 140 V175 H0Z" fill="#141038"/>
+        <g fill="#ffd166" opacity=".75">
+          <circle cx="30" cy="147" r="1.1"/><circle cx="52" cy="143" r="1.1"/><circle cx="76" cy="141" r="1.1"/><circle cx="100" cy="143" r="1.1"/><circle cx="292" cy="140" r="1.1"/><circle cx="314" cy="142" r="1.1"/><circle cx="338" cy="143" r="1.1"/><circle cx="362" cy="145" r="1.1"/><circle cx="384" cy="147" r="1.1"/>
+        </g>
+        <polygon class="beam" points="165,150 175,150 118,14 70,14" fill="url(#bv)"/>
+        <polygon class="beam b2" points="195,150 205,150 232,4 168,4" fill="url(#bp)"/>
+        <polygon class="beam b3" points="225,150 235,150 334,14 286,14" fill="url(#bv)"/>
+        <ellipse cx="200" cy="163" rx="86" ry="24" fill="url(#glow)"/>
+        <rect x="140" y="150" width="120" height="17" rx="3" fill="#3a2a78"/>
+        <rect x="140" y="165" width="120" height="6" fill="#241a52"/>
+        <g fill="#fff3c4"><circle cx="170" cy="150" r="2.5"/><circle cx="200" cy="150" r="2.5"/><circle cx="230" cy="150" r="2.5"/></g>
+        <g class="neon" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" letter-spacing="4">
+          <text x="200" y="122" fill="#ff4fa0" filter="url(#nb)">SUZANE</text>
+          <text x="200" y="122" fill="#ff4fa0" filter="url(#nb)">SUZANE</text>
+          <text x="200" y="122" fill="#ffe6f2" stroke="#ff8fc0" stroke-width="1">SUZANE</text>
+        </g>
+        <g fill="none" stroke="#8d80c2" stroke-opacity=".45" stroke-width="2">
+          <path d="M58 178 Q200 206 342 178"/><path d="M38 191 Q200 222 362 191"/><path d="M18 205 Q200 240 382 205"/><path d="M0 219 Q200 258 400 219"/>
+        </g>
+        <g fill="#ffd166" font-size="18" font-family="Helvetica, Arial, sans-serif">
+          <text x="108" y="120" opacity="0">♪<animate attributeName="y" values="130;80" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.2s" repeatCount="indefinite"/></text>
+          <text x="282" y="120" opacity="0">♫<animate attributeName="y" values="132;78" dur="3.8s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.8s" begin="1s" repeatCount="indefinite"/></text>
+          <text x="196" y="110" opacity="0" fill="#ff8fb3">♪<animate attributeName="y" values="120;66" dur="3.5s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3.5s" begin="2s" repeatCount="indefinite"/></text>
+        </g>
+        <g fill="#06081c">
+          <rect x="0" y="242" width="400" height="20"/>
+          <circle cx="12" cy="238" r="8"/><circle cx="34" cy="241" r="7"/><circle cx="56" cy="237" r="8"/><circle cx="78" cy="240" r="7"/><circle cx="100" cy="238" r="8"/><circle cx="122" cy="241" r="7"/><circle cx="144" cy="237" r="8"/><circle cx="166" cy="240" r="7"/><circle cx="188" cy="238" r="8"/><circle cx="210" cy="241" r="7"/><circle cx="232" cy="237" r="8"/><circle cx="254" cy="240" r="7"/><circle cx="276" cy="238" r="8"/><circle cx="298" cy="241" r="7"/><circle cx="320" cy="237" r="8"/><circle cx="342" cy="240" r="7"/><circle cx="364" cy="238" r="8"/><circle cx="386" cy="241" r="7"/>
+        </g>
+        <path d="M50 242 L42 214 M122 242 L130 212 M188 242 L180 216 M262 242 L270 213 M318 242 L310 215 M362 242 L370 216" stroke="#06081c" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle class="sp" cx="130" cy="210" r="2.6" fill="#ffd166"/>
+        <circle class="sp" cx="270" cy="211" r="2.6" fill="#ffd166"/>
+      </g>
+    </svg>
+    </div>
+    <div class="photo"><img src="photo.jpg" alt="Suzane"></div>
+    <div class="ticket">
+      <div class="k">Bon cadeau</div>
+      <div class="big">🎶</div>
+      <h2>2 places aux<br>Nuits de Fourvière</h2>
+      <div class="sub">Pour aller voir <strong>Suzane</strong> en concert.<br>Rendez-vous sous les étoiles de Lyon.</div>
+    </div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var s=document.getElementById("stars"),i,d,n=70;
+  for(i=0;i<n;i++){d=document.createElement("div");d.className="star";var z=Math.random()*2+1;d.style.width=z+"px";d.style.height=z+"px";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.webkitAnimationDelay=(Math.random()*3)+"s";d.style.animationDelay=(Math.random()*3)+"s";s.appendChild(d);}
+
+  function show(id){
+    var all=document.querySelectorAll(".screen"),k;
+    for(k=0;k<all.length;k++){all[k].className="screen";}
+    var el=document.getElementById(id);
+    setTimeout(function(){el.className="screen on";},40);
+  }
+
+  document.getElementById("go1").onclick=function(){show("s2");};
+
+  function normalize(t){return t.toLowerCase().replace(/[éèêë]/g,"e").replace(/[^a-z]/g,"");}
+  document.getElementById("go2").onclick=function(){
+    var v=normalize(document.getElementById("ans").value);
+    if(v==="suzane"||v==="suzanne"||v==="suzeanne"){show("s3");}
+    else{document.getElementById("hint").className="hint on";}
+  };
+
+  function confetti(){
+    var colors=["#8b5cf6","#ffb4c6","#ffd166","#6ee7ff","#fff"],j,c;
+    for(j=0;j<40;j++){
+      c=document.createElement("div");c.className="conf";
+      c.style.left=Math.random()*100+"%";
+      c.style.background=colors[j%colors.length];
+      c.style.webkitAnimationDelay=(Math.random()*0.6)+"s";
+      c.style.animationDelay=(Math.random()*0.6)+"s";
+      document.body.appendChild(c);
+      c.className="conf go";
+    }
+  }
+
+  document.getElementById("box").onclick=function(){
+    confetti();
+    setTimeout(function(){show("s4");},650);
+  };
+})();
+</script>
+</body>
+</html>
