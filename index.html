@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <title>Un cadeau pour toi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="apple-touch-icon" href="icone.png">
-<link rel="apple-touch-icon-precomposed" href="icone.png">
-<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="cadeau-icone-180.png">
+<link rel="apple-touch-icon" sizes="76x76" href="cadeau-icone-76.png">
+<link rel="apple-touch-icon" sizes="120x120" href="cadeau-icone-120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="cadeau-icone-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="cadeau-icone-167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="cadeau-icone-180.png">
+<link rel="icon" type="image/png" href="cadeau-icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cadeau">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,7 +35,7 @@ p.lead{font-size:18px;line-height:1.55;color:#cfc8f5;margin-bottom:28px}
 input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff;font-size:20px;text-align:center;padding:14px;margin-bottom:16px;-webkit-appearance:none}
 .hint{min-height:22px;font-size:15px;color:#ffb4c6;margin-bottom:14px;opacity:0;-webkit-transition:opacity .4s;transition:opacity .4s}
 .hint.on{opacity:1}
-.giftbox{font-size:110px;line-height:1;cursor:pointer;-webkit-animation:bob 2.4s infinite ease-in-out;animation:bob 2.4s infinite ease-in-out;-webkit-transition:-webkit-transform .5s ease;transition:transform .5s ease}
+.giftbox{display:inline-block;line-height:0;cursor:pointer;-webkit-animation:bob 2.4s infinite ease-in-out;animation:bob 2.4s infinite ease-in-out;-webkit-transition:-webkit-transform .5s ease;transition:transform .5s ease}
 .giftbox:active{-webkit-transform:scale(1.1);transform:scale(1.1)}
 @-webkit-keyframes bob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-12px)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
@@ -85,7 +89,20 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
   <div class="screen" id="s3">
     <h1>Tu as trouvé&nbsp;!</h1>
     <p class="lead">Touche le cadeau pour l'ouvrir.</p>
-    <div class="giftbox" id="box">🎁</div>
+    <div class="giftbox" id="box"><svg width="220" height="220" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un cadeau">
+      <defs><radialGradient id="gglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="100" cy="118" r="96" fill="url(#gglow)"/>
+      <ellipse cx="78" cy="62" rx="27" ry="17" fill="#ff4fa0" transform="rotate(-28 78 62)"/>
+      <ellipse cx="78" cy="62" rx="13" ry="7" fill="#c92d78" transform="rotate(-28 78 62)"/>
+      <ellipse cx="122" cy="62" rx="27" ry="17" fill="#ff4fa0" transform="rotate(28 122 62)"/>
+      <ellipse cx="122" cy="62" rx="13" ry="7" fill="#c92d78" transform="rotate(28 122 62)"/>
+      <rect x="53" y="101" width="94" height="68" rx="6" fill="#fff3f8"/>
+      <rect x="44" y="80" width="112" height="25" rx="6" fill="#ffe1ee"/>
+      <rect x="53" y="105" width="94" height="4" fill="#ebcdde"/>
+      <rect x="92" y="80" width="16" height="89" fill="#ff4fa0"/>
+      <circle cx="100" cy="76" r="11" fill="#ff4fa0"/>
+      <circle cx="100" cy="76" r="5.5" fill="#e23a8c"/>
+    </svg></div>
     <div class="tap">(appuie dessus)</div>
   </div>
 
@@ -153,6 +170,40 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
 </div>
 <script>
 (function(){
+  var AC=window.AudioContext||window.webkitAudioContext,ctx=null;
+  function unlock(){
+    if(!AC){return;}
+    try{
+      if(!ctx){ctx=new AC();}
+      var b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();
+      src.buffer=b;src.connect(ctx.destination);
+      if(src.start){src.start(0);}else{src.noteOn(0);}
+      if(ctx.resume){ctx.resume();}
+    }catch(e){}
+  }
+  function tone(f,t,dur,vol,type){
+    var o=ctx.createOscillator(),g=ctx.createGain?ctx.createGain():ctx.createGainNode();
+    o.type=type||"sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(ctx.destination);
+    if(o.start){o.start(t);o.stop(t+dur+0.05);}else{o.noteOn(t);o.noteOff(t+dur+0.05);}
+  }
+  function ding(){
+    unlock();if(!ctx){return;}
+    try{var t=ctx.currentTime+0.02;tone(1318.5,t,0.35,0.2,"triangle");tone(1760,t+0.12,0.6,0.2,"triangle");}catch(e){}
+  }
+  function jingle(){
+    unlock();if(!ctx){return;}
+    try{
+      var t=ctx.currentTime+0.03,notes=[523.25,659.25,783.99,1046.5,1318.5,1567.98,2093],k;
+      for(k=0;k<notes.length;k++){tone(notes[k],t+k*0.09,0.7,0.16,"triangle");}
+      var e=t+notes.length*0.09+0.05;
+      tone(1046.5,e,1.6,0.1,"sine");tone(1318.5,e,1.6,0.1,"sine");tone(1567.98,e,1.6,0.1,"sine");
+      for(k=0;k<10;k++){tone(2600+Math.random()*1600,t+0.2+Math.random()*1.2,0.25,0.05,"sine");}
+    }catch(e2){}
+  }
   var s=document.getElementById("stars"),i,d,n=70;
   for(i=0;i<n;i++){d=document.createElement("div");d.className="star";var z=Math.random()*2+1;d.style.width=z+"px";d.style.height=z+"px";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.webkitAnimationDelay=(Math.random()*3)+"s";d.style.animationDelay=(Math.random()*3)+"s";s.appendChild(d);}
 
@@ -163,12 +214,12 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
     setTimeout(function(){el.className="screen on";},40);
   }
 
-  document.getElementById("go1").onclick=function(){show("s2");};
+  document.getElementById("go1").onclick=function(){unlock();show("s2");};
 
   function normalize(t){return t.toLowerCase().replace(/[éèêë]/g,"e").replace(/[^a-z]/g,"");}
   document.getElementById("go2").onclick=function(){
     var v=normalize(document.getElementById("ans").value);
-    if(v==="suzane"||v==="suzanne"||v==="suzeanne"){show("s3");}
+    if(v==="suzane"||v==="suzanne"||v==="suzeanne"){ding();show("s3");}
     else{document.getElementById("hint").className="hint on";}
   };
 
@@ -186,6 +237,7 @@ input.ans{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,2
   }
 
   document.getElementById("box").onclick=function(){
+    jingle();
     confetti();
     setTimeout(function(){show("s4");},650);
   };
